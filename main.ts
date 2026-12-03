@@ -23,6 +23,9 @@ const line =
 assert.ok(line.length >= 1 && line.length <= 99, `entry.txt gate is 1-100 characters; this line is ${line.length} characters`);
 assert.ok(line.trim().length > 0, "entry.txt gate requires non-whitespace text");
 assert.equal(line.trim().split("\n").length, 1, "entry.txt must be a single line");
+assert.equal(line.trim(), line, "the line must not carry leading or trailing whitespace");
+const words = line.trim().split(/\s+/).length;
+assert.ok(words >= 5 && words <= 30, `a one-line excuse should read as one sentence; this one is ${words} words`);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
